@@ -3,25 +3,15 @@
 @tailwind utilities;
 
 :root {
-  /* Default Reflect-inspired purple theme */
-  --bg: #05040D;
-  --panel: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.10);
-  --primary: #7C5CFF;
-  --primary-glow: #A78BFA;
-  --accent: #5EEAD4;
-  --text: #F4F2FF;
-  --text-muted: #A9A3C7;
-
-  /* ========================================================
-     AVICHI BRAND ALTERNATIVE (Navy & Red):
-     To switch to the official Avichi College crest brand colors,
-     uncomment the block below and comment the purple tokens above:
-     --------------------------------------------------------
-     --primary: #0B3A6A;
-     --primary-glow: #2563EB;
-     --accent: #DC2626;
-     ======================================================== */
+  --bg: #faf9f6;
+  --panel: #ffffff;
+  --border: #e5e7eb;
+  --primary: #0b3a6a;
+  --primary-glow: #1d4ed8;
+  --accent: #c9a227;
+  --text: #111827;
+  --text-muted: #6b7280;
+  color-scheme: light;
 }
 
 * {
@@ -32,7 +22,8 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
+  font-size: 110%;
 }
 
 body {

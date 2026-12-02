@@ -76,35 +76,16 @@ export default function ChatInput({
     : "Ask about admissions...";
 
   return (
-    <div className="w-full max-w-3xl mx-auto px-4">
-      {/* Pill Container with Framer Motion spring config */}
-      <motion.div
-        layoutId="chat-input-pill"
-        transition={{ type: "spring", stiffness: 260, damping: 26 }}
-        animate={{
-          scale: isFocused ? 1.01 : 1,
-        }}
-        className={`relative flex items-end gap-2 rounded-full border px-3 sm:px-4 py-2 sm:py-2.5 transition-all duration-300 backdrop-blur-2xl ${
+    <div className="w-full">
+      <div
+        className={`relative flex items-end gap-2 rounded-xl border px-3 py-2 transition-all duration-200 ${
           isListening
-            ? "border-red-500/70 shadow-[0_0_28px_rgba(239,68,68,0.35)] bg-[#120815]/95"
+            ? "border-red-500 bg-red-50/40 ring-2 ring-red-500/15"
             : isFocused
-            ? "border-primary-glow/60 shadow-[0_4px_30px_rgba(124,92,255,0.3)] bg-[#0C091C]/95"
-            : "border-white/[0.12] bg-[#0A0718]/80 shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
+            ? "border-[#0B3A6A] bg-white ring-2 ring-[#0B3A6A]/10"
+            : "border-zinc-300 bg-[#FAF9F6] hover:border-zinc-400"
         }`}
       >
-        {/* Animated focus gradient border accent */}
-        {isFocused && (
-          <span
-            className="absolute inset-0 rounded-full pointer-events-none p-[1px] -z-10"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(124, 92, 255, 0.5), rgba(94, 234, 212, 0.4), rgba(167, 139, 250, 0.5))",
-              filter: "blur(4px)",
-            }}
-            aria-hidden="true"
-          />
-        )}
-
         {/* Left: Speaker toggle for voice replies */}
         <button
           type="button"
@@ -117,10 +98,10 @@ export default function ChatInput({
           aria-label={
             voiceReplyEnabled ? "Mute voice replies" : "Enable voice replies"
           }
-          className={`grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full transition-colors flex-shrink-0 mb-0.5 ${
+          className={`grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-lg transition-colors flex-shrink-0 mb-0.5 ${
             voiceReplyEnabled
-              ? "text-primary-glow bg-primary/20 hover:bg-primary/30"
-              : "text-text-muted hover:text-white hover:bg-white/[0.08]"
+              ? "text-[#0B3A6A] bg-[#0B3A6A]/10 hover:bg-[#0B3A6A]/15"
+              : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/60"
           }`}
         >
           {voiceReplyEnabled ? (
@@ -144,7 +125,7 @@ export default function ChatInput({
             onBlur={() => setIsFocused(false)}
             onKeyDown={handleKeyDown}
             aria-label="Ask admission question"
-            className="w-full resize-none bg-transparent text-sm sm:text-base text-text placeholder:text-[#A9A3C7]/60 focus:outline-none leading-relaxed py-1"
+            className="w-full resize-none bg-transparent text-sm sm:text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none leading-relaxed py-1"
             style={{ maxHeight: "110px" }}
           />
         </div>
@@ -165,7 +146,7 @@ export default function ChatInput({
                 disabled={disabled}
                 title="Send question (Enter)"
                 aria-label="Send message"
-                className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-gradient-to-r from-primary to-purple-500 text-white shadow-[0_0_15px_rgba(124,92,255,0.5)] transition-opacity disabled:opacity-40"
+                className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-lg bg-[#0B3A6A] text-white hover:bg-[#092e54] transition-colors disabled:opacity-40"
               >
                 <ArrowUp className="h-4 w-4 stroke-[2.5]" />
               </motion.button>
@@ -186,7 +167,7 @@ export default function ChatInput({
             )}
           </AnimatePresence>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

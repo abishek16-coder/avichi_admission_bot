@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Phone, MessageCircle } from "lucide-react";
 import { college } from "@/lib/config";
 
@@ -16,15 +15,10 @@ export default function ContactButtons({ language = "en" }: ContactButtonsProps)
   const whatsappText = language === "ta" ? "வாட்ஸ்அப் உதவி" : "WhatsApp Admission Desk";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      className="flex flex-wrap items-center gap-2.5 my-3"
-    >
+    <div className="flex flex-wrap items-center gap-2.5">
       <a
         href={phoneLink}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-primary-glow hover:bg-primary/30 hover:border-primary-glow text-xs font-medium shadow-[0_0_15px_rgba(124,92,255,0.25)] transition-all duration-200 active:scale-95"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white border border-zinc-200 text-zinc-700 hover:border-[#0B3A6A]/40 hover:text-[#0B3A6A] text-xs font-medium transition-colors"
       >
         <Phone className="w-3.5 h-3.5" />
         <span>{callText}</span>
@@ -34,12 +28,11 @@ export default function ContactButtons({ language = "en" }: ContactButtonsProps)
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/25 hover:border-emerald-400 text-xs font-medium shadow-[0_0_15px_rgba(16,185,129,0.2)] transition-all duration-200 active:scale-95"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-medium transition-colors"
       >
         <MessageCircle className="w-3.5 h-3.5" />
         <span>{whatsappText}</span>
       </a>
-    </motion.div>
+    </div>
   );
 }
-

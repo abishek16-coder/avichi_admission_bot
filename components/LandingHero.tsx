@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
-import AnnouncementBadge from "@/components/AnnouncementBadge";
-import HaloHero from "@/components/HaloHero";
-import GlassChatPanel from "@/components/GlassChatPanel";
+import ChatInput from "@/components/ChatInput";
+import SuggestionChips from "@/components/SuggestionChips";
+import ContactButtons from "@/components/ContactButtons";
+import { college } from "@/lib/config";
 
 interface LandingHeroProps {
   onSend: (text: string) => void;
@@ -26,68 +26,95 @@ export default function LandingHero({
   voiceSupported,
   onToggleListening,
   transcript,
-  isSpeaking,
   isThinking,
   language = "en",
 }: LandingHeroProps) {
   const isTamil = language === "ta";
 
-  const headlineEn = "Ask anything about Avichi College";
-  const headlineTa = "அவிச்சி கல்லூரி பற்றி எதையும் கேளுங்கள்";
-
-  const subtitleEn =
-    "Courses, eligibility, admissions and scholarships. Answered instantly, by text or voice.";
-  const subtitleTa =
-    "படிப்புகள், சேர்க்கை தகுதி மற்றும் உதவித்தொகை. உரை அல்லது குரல் வழியே உடனடியாக பதில்.";
+  const eyebrow = isTamil ? "சேர்க்கை உதவி 2026" : "Admissions Desk · 2026";
+  const headline = isTamil
+    ? "அவிச்சி கல்லூரி சேர்க்கை வழிகாட்டி"
+    : `Clear answers for your ${college.name} journey.`;
+  const subtitle = isTamil
+    ? "படிப்புகள், சேர்க்கை தகுதி, கட்டணம் மற்றும் உதவித்தொகை — உரை அல்லது குரல் வழியே உடனடியாக அறியுங்கள்."
+    : "Explore undergraduate & postgraduate programs, eligibility, fee structure, and scholarships—answered instantly in English or Tamil.";
 
   return (
-    <div className="relative flex flex-col items-center justify-between min-h-[100dvh] w-full px-4 pt-28 sm:pt-36 pb-6 overflow-hidden z-10">
-      {/* Top Section: Badge & Headline with line-by-line fade up */}
-      <div className="flex flex-col items-center text-center max-w-3xl mx-auto w-full mt-1 sm:mt-2 z-10">
-        <AnnouncementBadge language={language} />
+    <div className="relative z-10 flex-1 flex flex-col justify-center w-full">
+      <div className="max-w-6xl mx-auto w-full px-5 sm:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left: Editorial Intro */}
+          <div className="lg:col-span-5 flex flex-col items-start text-left">
+            <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0B3A6A] tracking-wide uppercase">
+              <span className="h-2 w-2 rounded-full bg-[#C9A227]" />
+              {eyebrow}
+            </span>
 
-        {/* Hero Headline in light-weight, wide-tracking sans-serif with vertical gradient fill */}
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-          className="font-heading font-normal text-3xl sm:text-5xl md:text-6xl tracking-tight leading-[1.12] mt-4 mb-3 headline-gradient select-none"
-        >
-          {isTamil ? headlineTa : headlineEn}
-        </motion.h1>
+            <h1 className="mt-6 font-heading text-5xl sm:text-6xl leading-[1.05] tracking-tight text-zinc-900">
+              {headline}
+            </h1>
 
-        {/* Small subtitle in muted lavender-grey */}
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
-          className="text-xs sm:text-sm md:text-base text-[#A9A3C7] max-w-xl mx-auto font-sans leading-relaxed px-2 select-none"
-        >
-          {isTamil ? subtitleTa : subtitleEn}
-        </motion.p>
-      </div>
+            <p className="mt-5 text-base sm:text-lg text-zinc-600 leading-relaxed max-w-lg">
+              {subtitle}
+            </p>
 
-      {/* Center Section: Centerpiece Halo with Avichi Crest (~110px) */}
-      <div className="relative w-full flex items-center justify-center py-2 sm:py-4 z-10">
-        <HaloHero
-          isSpeaking={isSpeaking}
-          isThinking={isThinking}
-          logoUrl="/logo.png"
-        />
-      </div>
+            {/* Structured Institutional Strip */}
+            <div className="mt-9 w-full grid grid-cols-3 gap-5 border-t border-zinc-200 pt-6">
+              <div>
+                <div className="text-xl font-semibold text-zinc-900">24/7</div>
+                <div className="text-sm text-zinc-500">
+                  {isTamil ? "உடனடி பதில்" : "Instant help"}
+                </div>
+              </div>
+              <div>
+                <div className="text-xl font-semibold text-zinc-900">EN / தமிழ்</div>
+                <div className="text-sm text-zinc-500">
+                  {isTamil ? "இரு மொழி" : "Bilingual"}
+                </div>
+              </div>
+              <div>
+                <div className="text-xl font-semibold text-zinc-900">{college.city}</div>
+                <div className="text-sm text-zinc-500">
+                  {isTamil ? "வளாகம்" : "Campus"}
+                </div>
+              </div>
+            </div>
+          </div>
 
-      {/* Bottom Section: Rounded Glass Chat Panel */}
-      <div className="w-full z-20 pb-2">
-        <GlassChatPanel
-          onSend={onSend}
-          voiceReplyEnabled={voiceReplyEnabled}
-          onToggleVoiceReply={onToggleVoiceReply}
-          isListening={isListening}
-          voiceSupported={voiceSupported}
-          onToggleListening={onToggleListening}
-          transcript={transcript}
-          language={language}
-        />
+          {/* Right: Elevated Chat Composer Surface */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-zinc-200 bg-white/95 backdrop-blur-sm p-6 sm:p-9">
+              <div className="mb-5 flex items-center justify-between">
+                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                  {isTamil ? "கேள்வி கேளுங்கள்" : "Ask a question"}
+                </span>
+                <span className="text-xs font-medium text-zinc-400">
+                  {isTamil ? "உரை & குரல்" : "Text & Voice"}
+                </span>
+              </div>
+
+              <ChatInput
+                onSend={onSend}
+                disabled={isThinking}
+                voiceReplyEnabled={voiceReplyEnabled}
+                onToggleVoiceReply={onToggleVoiceReply}
+                isListening={isListening}
+                voiceSupported={voiceSupported}
+                onToggleListening={onToggleListening}
+                transcript={transcript}
+                language={language}
+              />
+
+              <div className="mt-5 pt-5 border-t border-zinc-100">
+                <SuggestionChips onSelect={onSend} language={language} />
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-zinc-100 flex justify-start">
+                <ContactButtons language={language} />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

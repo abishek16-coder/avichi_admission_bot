@@ -40,7 +40,7 @@ export default function MessageBubble({
         transition={{ type: "spring", stiffness: 260, damping: 26 }}
         className="flex justify-end w-full py-1.5"
       >
-        <div className="max-w-[85%] sm:max-w-[70%] rounded-2xl rounded-br-sm px-4 sm:px-5 py-3 bg-white/[0.06] border border-white/[0.12] text-white shadow-[0_4px_24px_rgba(0,0,0,0.4)] backdrop-blur-xl text-sm sm:text-[15px] leading-relaxed selection:bg-primary/40">
+        <div className="max-w-[85%] sm:max-w-[70%] rounded-2xl rounded-br-sm px-4 sm:px-5 py-3 bg-[#0B3A6A] text-white text-sm sm:text-[15px] leading-relaxed">
           {message.text}
         </div>
       </motion.div>
@@ -58,30 +58,30 @@ export default function MessageBubble({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className="group flex items-start gap-3 sm:gap-3.5 py-3.5 w-full"
     >
-      {/* Small Glowing Sparkle Avatar */}
+      {/* Bot Avatar */}
       <div className="relative flex-shrink-0 mt-0.5">
-        <div className="grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full bg-gradient-to-tr from-primary to-accent text-white shadow-[0_0_12px_rgba(124,92,255,0.4)]">
+        <div className="grid h-7 w-7 sm:h-8 sm:w-8 place-items-center rounded-full bg-[#0B3A6A] text-white">
           <Sparkles className="h-3.5 w-3.5" />
         </div>
       </div>
 
       <div className="flex-1 min-w-0">
-        <div className="text-sm sm:text-[15.5px] leading-[1.8] text-[#F4F2FF] font-sans break-words">
+        <div className="text-sm sm:text-[15.5px] leading-[1.8] text-zinc-800 font-sans break-words">
           <ReactMarkdown
             components={{
               p: ({ children }) => <p className="mb-2.5 last:mb-0 leading-[1.8]">{children}</p>,
               strong: ({ children }) => (
-                <strong className="font-semibold text-white tracking-wide">
+                <strong className="font-semibold text-zinc-950 tracking-wide">
                   {children}
                 </strong>
               ),
               ul: ({ children }) => (
-                <ul className="my-2 pl-5 list-disc space-y-1 marker:text-primary-glow">
+                <ul className="my-2 pl-5 list-disc space-y-1 marker:text-[#0B3A6A]">
                   {children}
                 </ul>
               ),
               ol: ({ children }) => (
-                <ol className="my-2 pl-5 list-decimal space-y-1 marker:text-primary-glow marker:font-semibold">
+                <ol className="my-2 pl-5 list-decimal space-y-1 marker:text-[#0B3A6A] marker:font-semibold">
                   {children}
                 </ol>
               ),
@@ -91,12 +91,12 @@ export default function MessageBubble({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-primary-glow underline underline-offset-4 hover:text-white transition-colors"
+                  className="font-medium text-[#0B3A6A] underline underline-offset-4 hover:text-[#092e54] transition-colors"
                 >
                   {children}
                 </a>
               ),
-              hr: () => <hr className="my-3 border-white/10" />,
+              hr: () => <hr className="my-3 border-zinc-200" />,
             }}
           >
             {message.text}

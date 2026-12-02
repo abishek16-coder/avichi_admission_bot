@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, Noto_Sans_Tamil } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, Noto_Sans_Tamil } from "next/font/google";
 import { college } from "@/lib/config";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-heading",
+  display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 const notoSansTamil = Noto_Sans_Tamil({
@@ -25,14 +26,14 @@ const notoSansTamil = Noto_Sans_Tamil({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05040D",
+  themeColor: "#FAF9F6",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
 export const metadata: Metadata = {
-  title: `${college.name} - AI Admission Assistant`,
+  title: `${college.name} - Admission Assistant`,
   description: `Ask anything about admissions, courses, eligibility, and scholarships at ${college.name}. Answered instantly by text or voice.`,
   icons: {
     icon: "/logo.png",
@@ -43,10 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`dark ${spaceGrotesk.variable} ${inter.variable} ${notoSansTamil.variable}`}
-      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${plusJakarta.variable} ${notoSansTamil.variable}`}
     >
-      <body className="bg-[#05040D] text-[#F4F2FF] font-sans antialiased min-h-[100dvh] overflow-x-hidden selection:bg-purple-600/30 selection:text-white">
+      <body className="bg-[#FAF9F6] text-zinc-900 font-sans antialiased min-h-[100dvh] overflow-x-hidden selection:bg-[#0B3A6A]/10 selection:text-[#0B3A6A]">
         {children}
       </body>
     </html>

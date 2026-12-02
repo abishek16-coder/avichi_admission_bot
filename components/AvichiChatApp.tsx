@@ -5,12 +5,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useChat } from "@/hooks/useChat";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useSpeechSynthesis } from "@/hooks/useSpeechSynthesis";
-import StarField from "@/components/StarField";
-import FloatingNavbar from "@/components/FloatingNavbar";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import LandingHero from "@/components/LandingHero";
 import ChatHeader from "@/components/ChatHeader";
 import MessageList from "@/components/MessageList";
 import ChatInput from "@/components/ChatInput";
+import DotBackground from "@/components/DotBackground";
+import { college } from "@/lib/config";
 
 export default function AvichiChatApp() {
   const { isSpeaking, voiceEnabled, toggleVoice, speakText, stopSpeech } =
@@ -78,20 +79,7 @@ export default function AvichiChatApp() {
   const isLandingState = messages.length === 0;
 
   return (
-    <div className="relative flex flex-col h-[100dvh] w-full overflow-hidden bg-[#05040D] text-[#F4F2FF]">
-      {/* Canvas Starfield Background */}
-      <StarField />
-
-      {/* Deep Purple & Indigo Corner Ambient Glows */}
-      <div
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-primary/20 blur-[120px]" />
-        <div className="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-purple-700/15 blur-[120px]" />
-        <div className="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-primary/15 blur-[140px]" />
-      </div>
-
+    <div className="relative flex flex-col min-h-[100dvh] w-full bg-[#FAF9F6] text-zinc-900">
       <AnimatePresence mode="wait">
         {isLandingState ? (
           /* ================= STATE A: LANDING HERO ================= */
@@ -99,16 +87,43 @@ export default function AvichiChatApp() {
             key="landing-state"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="flex-1 flex flex-col w-full h-full"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="flex-1 flex flex-col w-full"
           >
-            {/* Pill-shaped Floating Navbar */}
-            <FloatingNavbar
-              onNavClick={handleSend}
-              currentLang={language}
-              onLanguageChange={setLanguage}
-            />
+            {/* Subtle Drifting Dot Background */}
+            <DotBackground />
+
+            {/* Balanced Top Bar */}
+            <header className="relative z-10 w-full border-b border-zinc-200/80 bg-[#FAF9F6]/90 backdrop-blur-sm">
+              <div className="max-w-6xl mx-auto flex items-center justify-between px-5 sm:px-8 py-4">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/logo.png"
+                    alt={college.name}
+                    className="h-8 w-8 rounded-md object-contain"
+                  />
+                  <span className="text-base font-semibold tracking-tight text-zinc-900">
+                    {college.name}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={college.applyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center rounded-lg bg-[#0B3A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#092e54] transition"
+                  >
+                    {language === "ta" ? "விண்ணப்பிக்க" : "Apply Now"}
+                  </a>
+                  <LanguageSwitch
+                    currentLang={language}
+                    onLanguageChange={setLanguage}
+                    size="lg"
+                  />
+                </div>
+              </div>
+            </header>
 
             {/* Center Landing Hero */}
             <LandingHero
@@ -166,13 +181,10 @@ export default function AvichiChatApp() {
                 language={language}
               />
 
-              {/* Bottom Fixed Input Pill with Blur Fade */}
-              <div className="relative w-full z-20 pb-4 pt-2">
-                <div
-                  className="pointer-events-none absolute -top-10 left-0 right-0 h-10 bg-gradient-to-t from-[#05040D] to-transparent"
-                  aria-hidden="true"
-                />
-                <ChatInput
+              {/* Bottom Fixed Input Bar */}
+              <div className="relative w-full z-20 border-t border-zinc-200/80 bg-[#FAF9F6]/95 backdrop-blur-sm py-3 px-4 sm:px-6">
+                <div className="max-w-3xl mx-auto">
+                  <ChatInput
                   onSend={handleSend}
                   disabled={status === "thinking" || status === "streaming"}
                   voiceReplyEnabled={voiceEnabled}
@@ -183,6 +195,7 @@ export default function AvichiChatApp() {
                   transcript={transcript}
                   language={language}
                 />
+                </div>
               </div>
             </motion.div>
           </motion.div>

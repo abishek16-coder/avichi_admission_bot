@@ -5,7 +5,7 @@ import { ArrowDown, AlertCircle, RotateCcw, Phone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { MessageItem, ChatStatus } from "@/hooks/useChat";
 import MessageBubble from "@/components/MessageBubble";
-import ThinkingOrb from "@/components/ThinkingOrb";
+import ThinkingIndicator from "@/components/ThinkingIndicator";
 import LeadCard from "@/components/LeadCard";
 import { college } from "@/lib/config";
 
@@ -89,7 +89,7 @@ export default function MessageList({
         ))}
 
         {/* Thinking Indicator */}
-        {status === "thinking" && <ThinkingOrb language={language} />}
+        {status === "thinking" && <ThinkingIndicator language={language} />}
 
         {/* Friendly Error State */}
         {status === "error" && (

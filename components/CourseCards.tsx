@@ -69,7 +69,7 @@ export default function CourseCards({
 
   return (
     <div className="w-full my-3">
-      <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-primary-glow">
+      <div className="flex items-center gap-2 mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B3A6A]">
         <BookOpen className="w-3.5 h-3.5" />
         <span>
           {language === "ta" ? "சிறப்புப் படிப்புகள்" : "Featured Degree Programmes"}
@@ -83,18 +83,18 @@ export default function CourseCards({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.04, duration: 0.3 }}
-            className="flex flex-col justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-primary-glow/40 hover:bg-white/[0.06] transition-all duration-200 group"
+            className="flex flex-col justify-between p-4 rounded-xl bg-white border border-zinc-200 hover:border-[#0B3A6A]/40 transition-colors group"
           >
             <div>
-              <div className="flex items-start justify-between gap-2 mb-1">
-                <h4 className="text-sm font-semibold text-white group-hover:text-primary-glow transition-colors">
+              <div className="flex items-start justify-between gap-2 mb-1.5">
+                <h4 className="text-sm font-semibold text-zinc-900 group-hover:text-[#0B3A6A] transition-colors">
                   {course.name}
                 </h4>
-                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-text-muted flex-shrink-0">
+                <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 flex-shrink-0">
                   {course.duration}
                 </span>
               </div>
-              <p className="text-xs text-[#A9A3C7] leading-relaxed mb-3">
+              <p className="text-xs text-zinc-600 leading-relaxed mb-3">
                 {language === "ta" ? course.descTa : course.desc}
               </p>
             </div>
